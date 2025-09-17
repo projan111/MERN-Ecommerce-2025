@@ -12,13 +12,20 @@ const user = { _id: "adfad", role: "admin" };
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  const logOutHandler = (()=> {
+    setIsOpen(false)
+  });
+
   return (
     <nav className="header">
-      <Link to={"/"}>Home</Link>
-      <Link to={"/search"}>
+      <Link onClick={() => setIsOpen(false)} to={"/"}>
+        Home
+      </Link>
+      <Link onClick={() => setIsOpen(false)} to={"/search"}>
         <FaSearch />
       </Link>
-      <Link to={"/cart"}>
+      <Link onClick={() => setIsOpen(false)} to={"/cart"}>
         <FaShoppingBag />
       </Link>
       {user?._id ? (
@@ -32,7 +39,7 @@ const Header = () => {
                 <Link to={"/admin/dashboard"}>admin</Link>
               )}
               <Link to={"/orders"}>Orders</Link>
-              <button>
+              <button onClick={logOutHandler}>
                 <FaSignOutAlt />
               </button>
             </div>
